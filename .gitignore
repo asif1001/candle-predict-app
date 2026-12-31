@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+candle_app/data/
+candle_app/models/
+reports/
+data/
+*.joblib
+.DS_Store

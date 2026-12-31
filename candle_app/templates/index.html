@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Candle Predictor</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Candle Predictor</h1>
+      <p>Choose a pair, then predict the next M5 or M15 candle. Mark a wrong call and the app stores it and retrains.</p>
+    </header>
+
+    <section class="panel">
+      <label for="pair">Pair</label>
+      <select id="pair">
+        {% for pair in pairs %}
+        <option value="{{ pair }}">{{ pair }}</option>
+        {% endfor %}
+      </select>
+      <div class="actions">
+        <button id="predM5" type="button">Predict M5</button>
+        <button id="predM15" type="button">Predict M15</button>
+      </div>
+      <p id="status" class="status">Ready.</p>
+    </section>
+
+    <section id="result" class="panel hidden">
+      <div class="meta">
+        <span id="resultPair"></span>
+        <span id="resultTf"></span>
+        <span id="resultBar"></span>
+      </div>
+      <div class="probs">
+        <div class="prob up">
+          <span>UP</span>
+          <strong id="upPct">0%</strong>
+        </div>
+        <div class="prob down">
+          <span>DOWN</span>
+          <strong id="downPct">0%</strong>
+        </div>
+      </div>
+      <p id="callLine"></p>
+      <div class="actions">
+        <button id="btnRight" type="button">It was right</button>
+        <button id="btnWrong" type="button">It was wrong</button>
+        <button id="btnCheck" type="button">Check closed candle</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Learning record</h2>
+      <p id="statsLine">No graded predictions yet.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Pair</th>
+            <th>TF</th>
+            <th>Call</th>
+            <th>UP</th>
+            <th>DOWN</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
